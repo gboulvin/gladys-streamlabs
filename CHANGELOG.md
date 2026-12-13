@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the StreamLabs integration, created from the Gladys JavaScript template.
+- First version of the StreamLabs integration (cloud): one device per home with daily, monthly and yearly water usage (liters) and an away-mode switch.
+- Scene trigger `away_mode_changed`, scene actions `set_away_mode` and `refresh_usage`, dashboard widget `water_usage`, and a connection-test button.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template demo devices, weather provider, scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-streamlabs/commits/main
