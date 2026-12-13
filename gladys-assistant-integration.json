@@ -3,79 +3,82 @@
   "type": "device",
   "name": "StreamLabs",
   "description": {
-    "en": "Débitmètres StreamLabs",
-    "fr": "Intégration StreamLabs pour Gladys Assistant.",
-    "de": "StreamLabs-Integration für Gladys Assistant.",
-    "es": "Integración de StreamLabs para Gladys Assistant."
+    "en": "StreamLabs water flow meters: usage and away mode",
+    "fr": "Débitmètres d'eau StreamLabs : consommation et mode absent",
+    "de": "StreamLabs-Wasserzähler: Verbrauch und Abwesenheitsmodus",
+    "es": "Medidores de agua StreamLabs: consumo y modo ausente"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-streamlabs:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-streamlabs/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an API key in your StreamLabs account, paste it below, then scan for devices: each home becomes a device.",
+        "fr": "Créez une clé d'API dans votre compte StreamLabs, collez-la ci-dessous puis lancez la recherche : chaque logement devient un appareil.",
+        "de": "Erstellen Sie in Ihrem StreamLabs-Konto einen API-Schlüssel, fügen Sie ihn unten ein und suchen Sie Geräte: Jedes Zuhause wird ein Gerät.",
+        "es": "Cree una clave API en su cuenta StreamLabs, péguela abajo y busque dispositivos: cada vivienda será un dispositivo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://streamlabswater.com/",
+          "label": {
+            "en": "StreamLabs Water",
+            "fr": "StreamLabs Water",
+            "de": "StreamLabs Water",
+            "es": "StreamLabs Water"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave API"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Personal API key of your StreamLabs account.",
+        "fr": "Clé d'API personnelle de votre compte StreamLabs.",
+        "de": "Persönlicher API-Schlüssel Ihres StreamLabs-Kontos.",
+        "es": "Clave API personal de su cuenta StreamLabs."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "Paste your API key",
+        "fr": "Collez votre clé d'API",
+        "de": "API-Schlüssel einfügen",
+        "es": "Pegue su clave API"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the usage is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la consommation, en secondes (une minute minimum).",
+        "de": "Wie oft der Verbrauch gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del consumo, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +88,242 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the StreamLabs connection",
+        "fr": "Tester la connexion StreamLabs",
+        "de": "StreamLabs-Verbindung testen",
+        "es": "Probar la conexión StreamLabs"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "away_mode_changed",
+      "label": {
+        "en": "Away mode changed",
+        "fr": "Mode absent modifié",
+        "de": "Abwesenheitsmodus geändert",
+        "es": "Modo ausente modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The away mode of a StreamLabs home changed.",
+        "fr": "Le mode absent d'un logement StreamLabs a changé.",
+        "de": "Der Abwesenheitsmodus eines StreamLabs-Zuhauses hat sich geändert.",
+        "es": "El modo ausente de una vivienda StreamLabs cambió."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Location",
+            "fr": "Emplacement",
+            "de": "Standort",
+            "es": "Ubicación"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "home",
+              "label": {
+                "en": "Home",
+                "fr": "Présent",
+                "de": "Zuhause",
+                "es": "En casa"
+              }
+            },
+            {
+              "value": "away",
+              "label": {
+                "en": "Away",
+                "fr": "Absent",
+                "de": "Abwesend",
+                "es": "Ausente"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "label": {
+            "en": "Location name",
+            "fr": "Nom de l'emplacement",
+            "de": "Standortname",
+            "es": "Nombre de la ubicación"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_away_mode",
+      "label": {
+        "en": "Set the away mode",
+        "fr": "Régler le mode absent",
+        "de": "Abwesenheitsmodus setzen",
+        "es": "Ajustar el modo ausente"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch a StreamLabs home between home and away.",
+        "fr": "Passe un logement StreamLabs en mode présent ou absent.",
+        "de": "Schaltet ein StreamLabs-Zuhause zwischen anwesend und abwesend um.",
+        "es": "Cambia una vivienda StreamLabs entre en casa y ausente."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Location",
+            "fr": "Emplacement",
+            "de": "Standort",
+            "es": "Ubicación"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "home",
+              "label": {
+                "en": "Home",
+                "fr": "Présent",
+                "de": "Zuhause",
+                "es": "En casa"
+              }
+            },
+            {
+              "value": "away",
+              "label": {
+                "en": "Away",
+                "fr": "Absent",
+                "de": "Abwesend",
+                "es": "Ausente"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Applied mode",
+            "fr": "Mode appliqué",
+            "de": "Angewendeter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_usage",
+      "label": {
+        "en": "Refresh water usage",
+        "fr": "Rafraîchir la consommation d'eau",
+        "de": "Wasserverbrauch aktualisieren",
+        "es": "Actualizar el consumo de agua"
+      },
+      "description": {
+        "en": "Read the usage from the StreamLabs cloud now.",
+        "fr": "Lit la consommation depuis le cloud StreamLabs maintenant.",
+        "de": "Liest den Verbrauch jetzt aus der StreamLabs-Cloud.",
+        "es": "Lee el consumo desde la nube de StreamLabs ahora."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Location",
+            "fr": "Emplacement",
+            "de": "Standort",
+            "es": "Ubicación"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "daily_liters",
+          "type": "number",
+          "label": {
+            "en": "Today (L)",
+            "fr": "Aujourd'hui (L)",
+            "de": "Heute (L)",
+            "es": "Hoy (L)"
+          }
+        },
+        {
+          "key": "monthly_liters",
+          "type": "number",
+          "label": {
+            "en": "This month (L)",
+            "fr": "Ce mois-ci (L)",
+            "de": "Dieser Monat (L)",
+            "es": "Este mes (L)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "water_usage",
+      "label": {
+        "en": "Water usage",
+        "fr": "Consommation d'eau",
+        "de": "Wasserverbrauch",
+        "es": "Consumo de agua"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Daily and monthly usage, away mode and a shortcut to toggle it.",
+        "fr": "Consommation du jour et du mois, mode absent et raccourci pour le basculer.",
+        "de": "Tages- und Monatsverbrauch, Abwesenheitsmodus und Schnellumschaltung.",
+        "es": "Consumo diario y mensual, modo ausente y atajo para cambiarlo."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 20
     }
   ]
 }
