@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - First version of the StreamLabs integration (cloud): one device per home with daily, monthly and yearly water usage (liters) and an away-mode switch.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-streamlabs/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-streamlabs/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-streamlabs/releases/tag/v1.1.0
